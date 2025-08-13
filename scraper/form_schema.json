@@ -1,0 +1,232 @@
+{
+    "step1": {
+        "title": "Aadhaar Validation",
+        "fields": [
+            {
+                "name": "ctl00$ContentPlaceHolder1$txtadharno",
+                "id": "ctl00_ContentPlaceHolder1_txtadharno",
+                "label": "Your Aadhaar No",
+                "type": "text",
+                "validation": {
+                    "pattern": "^\\d{12}$",
+                    "message": "Please enter a valid 12-digit Aadhaar number."
+                },
+                "placeholder": "Enter 12-digit Aadhaar Number",
+                "required": true
+            },
+            {
+                "name": "ctl00$ContentPlaceHolder1$txtownername",
+                "id": "ctl00_ContentPlaceHolder1_txtownername",
+                "label": "Name as per Aadhaar",
+                "type": "text",
+                "validation": {
+                    "pattern": "^[A-Za-z\\s.'-]+$",
+                    "message": "Please enter a valid name."
+                },
+                "placeholder": "Name as per Aadhaar",
+                "required": true
+            },
+            {
+                "name": "pinCode",
+                "id": "pinCode",
+                "label": "PIN Code",
+                "type": "text",
+                "validation": {
+                    "pattern": "^\\d{6}$",
+                    "message": "Please enter a valid 6-digit PIN Code."
+                },
+                "placeholder": "Enter 6-digit PIN Code",
+                "required": true
+            },
+            {
+                "name": "city",
+                "id": "city",
+                "label": "City",
+                "type": "text",
+                "readonly": true,
+                "validation": {},
+                "placeholder": "Auto-filled based on PIN"
+            },
+            {
+                "name": "state",
+                "id": "state",
+                "label": "State",
+                "type": "text",
+                "readonly": true,
+                "validation": {},
+                "placeholder": "Auto-filled based on PIN"
+            }
+        ],
+        "buttons": [
+            {
+                "name": "ctl00$ContentPlaceHolder1$btnValidateAadhaar",
+                "id": "ctl00_ContentPlaceHolder1_btnValidateAadhaar",
+                "label": "Validate & Generate OTP",
+                "type": "submit"
+            }
+        ]
+    },
+    "step2": {
+        "title": "PAN Verification",
+        "fields": [
+            {
+                "name": "ctl00$ContentPlaceHolder1$txtPan",
+                "id": "ctl00_ContentPlaceHolder1_txtPan",
+                "label": "PAN Number",
+                "type": "text",
+                "validation": {
+                    "pattern": "^[A-Za-z]{5}[0-9]{4}[A-Za-z]{1}$",
+                    "message": "Please enter a valid PAN number (e.g., ABCDE1234F)."
+                },
+                "placeholder": "Enter Pan Number",
+                "required": true
+            },
+            {
+                "name": "ctl00$ContentPlaceHolder1$txtPanName",
+                "id": "ctl00_ContentPlaceHolder1_txtPanName",
+                "label": "Name as per PAN",
+                "type": "text",
+                "validation": {
+                    "pattern": "^[A-Za-z\\s.'-]+$",
+                    "message": "Please enter the name as per PAN."
+                },
+                "placeholder": "Name as per PAN",
+                "required": true
+            },
+            {
+                "name": "ctl00$ContentPlaceHolder1$txtdob",
+                "id": "ctl00_ContentPlaceHolder1_txtdob",
+                "label": "DOB or DOI as per PAN",
+                "type": "date",
+                "validation": {
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "message": "Please enter date in YYYY-MM-DD format."
+                },
+                "placeholder": "DD/MM/YYYY",
+                "required": true
+            },
+            {
+                "name": "consentPan",
+                "id": "consentPan",
+                "label": "I, the holder of the above PAN, hereby give my consent to MSME, Government of India, for using my data/ information available in the Income Tax Returns filed by me, and also the same available in the GST Returns and also from other Government organizations, for MSME classification and other official purposes, in pursuance of the MSMED Act, 2006.",
+                "type": "checkbox",
+                "required": true
+            }
+        ],
+        "buttons": [
+            {
+                "name": "panValidateButton",
+                "id": "panValidateButton",
+                "label": "PAN Validate",
+                "type": "button"
+            }
+        ]
+    },
+    "step3": {
+        "title": "Registration Details",
+        "fields": [
+            {
+                "name": "ctl00$ContentPlaceHolder1$ddlTypeofOrg",
+                "id": "ctl00_ContentPlaceHolder1_ddlTypeofOrg",
+                "label": "Type of Organisation / संगठन के प्रकार",
+                "type": "select",
+                "options": [
+                    {
+                        "value": "0",
+                        "label": "Type of Organisation / संगठन के प्रकार"
+                    },
+                    {
+                        "value": "1",
+                        "label": "1. Proprietary / एकल स्वामित्व"
+                    },
+                    {
+                        "value": "2",
+                        "label": "2. Hindu Undivided Family / हिंदू अविभाजित परिवार (एचयूएफ)"
+                    },
+                    {
+                        "value": "3",
+                        "label": "3. Partnership / पार्टनरशिप"
+                    },
+                    {
+                        "value": "4",
+                        "label": "4. Co-Operative / सहकारी"
+                    },
+                    {
+                        "value": "5",
+                        "label": "5. Private Limited Company / प्राइवेट लिमिटेड कंपनी"
+                    },
+                    {
+                        "value": "6",
+                        "label": "6. Public Limited Company / पब्लिक लिमिटेड कंपनी"
+                    },
+                    {
+                        "value": "7",
+                        "label": "7. Self Help Group / स्वयं सहायता समूह"
+                    },
+                    {
+                        "value": "9",
+                        "label": "8. Limited Liability Partenership / सीमित दायित्व भागीदारी"
+                    },
+                    {
+                        "value": "10",
+                        "label": "9. Society / सोसाईटी"
+                    },
+                    {
+                        "value": "11",
+                        "label": "10. Trust / ट्रस्ट"
+                    },
+                    {
+                        "value": "8",
+                        "label": "11. Others / अन्य"
+                    }
+                ],
+                "required": true
+            },
+            {
+                "name": "udyamRegistrationNumber",
+                "id": "udyamRegistrationNumber",
+                "label": "Udyam Registration Number",
+                "type": "text",
+                "validation": {
+                    "pattern": "^UDYAM-[A-Z]{2}-[0-9]{2}-[0-9]{7}$",
+                    "message": "Please enter a valid Udyam Registration Number (e.g., UDYAM-AA-01-1234567)."
+                },
+                "placeholder": "e.g., UDYAM-AA-01-1234567",
+                "required": true
+            },
+            {
+                "name": "businessActivity",
+                "id": "businessActivity",
+                "label": "Major Activity",
+                "type": "select",
+                "options": [
+                    {
+                        "value": "",
+                        "label": "Select Activity"
+                    },
+                    {
+                        "value": "manufacturing",
+                        "label": "Manufacturing"
+                    },
+                    {
+                        "value": "service",
+                        "label": "Service"
+                    },
+                    {
+                        "value": "trading",
+                        "label": "Trading"
+                    }
+                ],
+                "required": true
+            }
+        ],
+        "buttons": [
+            {
+                "name": "ctl00$ContentPlaceHolder1$btnSubmit",
+                "id": "ctl00$ContentPlaceHolder1$btnSubmit",
+                "label": "Submit Udyam Application",
+                "type": "submit"
+            }
+        ]
+    }
+}

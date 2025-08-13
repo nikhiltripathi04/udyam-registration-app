@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Model for Aadhaar details (Step 1)
+model AadhaarDetails {
+  id               String @id @default(uuid())
+  aadhaarNumber    String @unique // Aadhaar numbers are unique
+  nameAsPerAadhaar String
+  pinCode          String
+  city             String
+  state            String
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  // Link to OTP records (one-to-many)
+  otps             OtpRecord[]
+}
+
+// Model for temporary OTP records
+model OtpRecord {
+  id             String       @id @default(uuid())
+  otp            String
+  aadhaarNumber  String
+  expiresAt      DateTime
+  isVerified     Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+
+  // Relation to AadhaarDetails
+  aadhaarDetails   AadhaarDetails @relation(fields: [aadhaarNumber], references: [aadhaarNumber])
+
+  @@unique([aadhaarNumber, otp]) // Ensure unique OTP per Aadhaar at a time
+}
+
+
+// Model for PAN details (Step 2)
+model PanDetails {
+  id             String   @id @default(uuid())
+  panNumber      String   @unique // PAN numbers are unique
+  nameAsPerPan   String
+  dobOrDoiAsPerPan DateTime // Date of Birth or Date of Incorporation
+  consentPan     Boolean
+  isPanValidated Boolean  @default(false) // Status after external validation
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+// Model for Udyam Registration details (Step 3)
+model UdyamRegistration {
+  id                     String @id @default(uuid())
+  udyamRegistrationNumber String @unique // Udyam Reg numbers are unique
+  organisationType       String
+  businessActivity       String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  // Optional: Link to Aadhaar and PAN if you want to store them together
+  // aadhaarDetailsId String?
+  // panDetailsId     String?
+  // aadhaarDetails   AadhaarDetails? @relation(fields: [aadhaarDetailsId], references: [id])
+  // panDetails       PanDetails?     @relation(fields: [panDetailsId], references: [id])
+}

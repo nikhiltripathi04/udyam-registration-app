@@ -1,0 +1,17 @@
+// tsconfig.json
+{
+  "compilerOptions": {
+    "target": "es2020", // Or "esnext" for modern JS features
+    "module": "commonjs", // Or "esnext" if using ES modules directly
+    "lib": ["es2020", "dom"], // Include 'dom' for browser-related types if needed, otherwise just 'es2020'
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "./dist", // Output directory for compiled JavaScript files
+    "rootDir": "./src", // Root directory of your TypeScript source files
+    "resolveJsonModule": true // Allows importing JSON files
+  },
+  "include": ["src/**/*.ts"], // Include all .ts files in the src directory
+  "exclude": ["node_modules"]
+}
